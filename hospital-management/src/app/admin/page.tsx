@@ -37,7 +37,7 @@ export default function AdminDashboardPage() {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold text-neutral-900">Admin Dashboard</h1>
-        <p className="text-neutral-600">Manage doctors, patients, and appointments</p>
+        <p className="text-neutral-600">Manage doctors, patients, and appointments (sample data)</p>
       </div>
 
       {/* Stats Grid */}
@@ -128,11 +128,11 @@ export default function AdminDashboardPage() {
             ))}
           </div>
           <div className="mt-4 text-center">
-            <Link href="/admin/bookings">
-              <Button variant="outline" size="sm">
+            <Button asChild variant="outline" size="sm">
+              <Link href="/admin/bookings">
                 View All Bookings →
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </CardContent>
       </Card>

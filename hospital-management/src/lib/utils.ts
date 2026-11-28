@@ -158,7 +158,8 @@ export function toTitleCase(str: string): string {
   return str
     .replace(/([a-z])([A-Z])/g, '$1 $2')
     .replace(/[-_]/g, ' ')
-    .replace(/\b\w/g, l => l.toUpperCase());
+    .replace(/\b\w/g, l => l.toUpperCase())
+    .replace(/(?!^)\b(Vs|And|Or|Of|The|In|On|At|To|For)\b/g, w => w.toLowerCase());
 }
 
 /**

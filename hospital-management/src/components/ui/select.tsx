@@ -47,7 +47,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(
     });
 
     return (
-      <div ref={ref} className="flex flex-col gap-1.5">
+      <div ref={ref} className="relative flex flex-col gap-1.5 min-w-[12rem]">
         <button
           type="button"
           onClick={() => !disabled && setIsOpen(!isOpen)}
@@ -77,7 +77,8 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(
                     setIsOpen(false);
                   },
                   isOpen,
-                });
+                  isSelected: child.props.value === currentValue,
+                } as Record<string, unknown>);
               }
             })}
           </div>
@@ -88,12 +89,14 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(
 );
 Select.displayName = 'Select';
 
-const SelectItem = React.forwardRef<HTMLButtonElement, SelectItemProps & { onSelect?: () => void; isOpen?: boolean }>(
-  ({ value, disabled, children, onSelect, isOpen, ...props }, ref) => {
-    const isSelected = (props as any).isSelected || false;
+const SelectItem = React.forwardRef<HTMLButtonElement, SelectItemProps & { onSelect?: () => void; isOpen?: boolean; isSelected?: boolean }>(
+  ({ value, disabled, children, onSelect, isOpen, isSelected = false, ...props }, ref) => {
     return (
       <button
         ref={ref}
+        type="button"
+        role="option"
+        aria-selected={isSelected}
         onClick={onSelect}
         disabled={disabled}
         className={cn(

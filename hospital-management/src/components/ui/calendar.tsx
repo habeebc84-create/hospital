@@ -15,12 +15,15 @@ interface CalendarProps {
   selectedDate?: Date;
   onDateSelect?: (date: Date) => void;
   disabledDates?: Set<string>;
+  /** Extra rule for days that can't be picked (e.g. past days, closed days). */
+  isDateDisabled?: (date: Date) => boolean;
   availableSlots?: Record<string, number>;
   className?: string;
 }
 
 const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
-  ({ selectedDate, onDateSelect, disabledDates = new Set(), availableSlots = {}, className }, ref) => {
+  ({ selectedDate, onDateSelect, disabledDates = new Set(), isDateDisabled, availableSlots = {}, className }, ref) => {
+    const hasSlotCounts = Object.keys(availableSlots).length > 0;
     const [currentDate, setCurrentDate] = React.useState(selectedDate || new Date());
     const [activeMonth, setActiveMonth] = React.useState(currentDate);
 
@@ -38,7 +41,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
     };
 
     const handleDayClick = (day: Date) => {
-      if (!disabledDates.has(format(day, 'yyyy-MM-dd'))) {
+      if (!disabledDates.has(format(day, 'yyyy-MM-dd')) && !isDateDisabled?.(day)) {
         setCurrentDate(day);
         onDateSelect?.(day);
       }
@@ -52,11 +55,12 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
     return (
       <div ref={ref} className={cn('rounded-lg border bg-white p-4 dark:bg-neutral-950', className)}>
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+          <h3 aria-live="polite" className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
             {format(activeMonth, 'MMMM yyyy')}
           </h3>
           <div className="flex gap-2">
             <button
+              type="button"
               onClick={handlePrevMonth}
               className="h-8 w-8 rounded-md border border-neutral-300 bg-white hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:bg-neutral-800"
               aria-label="Previous month"
@@ -64,6 +68,7 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
+              type="button"
               onClick={handleNextMonth}
               className="h-8 w-8 rounded-md border border-neutral-300 bg-white hover:bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900 dark:hover:bg-neutral-800"
               aria-label="Next month"
@@ -85,26 +90,29 @@ const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(
             const dateStr = format(day, 'yyyy-MM-dd');
             const isToday = format(day, 'yyyy-MM-dd') === format(new Date(), 'yyyy-MM-dd');
             const isSelected = selectedDate && format(day, 'yyyy-MM-dd') === format(selectedDate, 'yyyy-MM-dd');
-            const isDisabled = disabledDates.has(dateStr);
+            const isDisabled = disabledDates.has(dateStr) || Boolean(isDateDisabled?.(day));
             const slotsAvailable = availableSlots[dateStr] || 0;
 
             return (
               <button
                 key={dateStr}
+                type="button"
                 onClick={() => handleDayClick(day)}
                 disabled={isDisabled}
+                aria-label={format(day, 'EEEE d MMMM yyyy')}
+                aria-pressed={Boolean(isSelected)}
                 className={cn(
                   'h-8 w-full rounded-md text-sm transition-colors',
-                  isToday && 'bg-primary-100 text-primary-700 font-semibold',
+                  isToday && !isSelected && 'bg-primary-100 text-primary-700 font-semibold',
                   isSelected && 'bg-primary-600 text-white',
                   !isToday && !isSelected && 'hover:bg-neutral-100 dark:hover:bg-neutral-800',
                   isDisabled && 'opacity-30 cursor-not-allowed'
                 )}
               >
-                <div className="flex flex-col items-center justify-center">
+                <span className="flex flex-col items-center justify-center">
                   <span className="text-xs">{format(day, 'd')}</span>
-                  <span className="text-xs">{slotsAvailable}</span>
-                </div>
+                  {hasSlotCounts && <span className="text-[10px] opacity-70">{slotsAvailable}</span>}
+                </span>
               </button>
             );
           })}

@@ -1,3 +1,5 @@
+'use client';
+
 /**
  * Hospital Management System - Patients Admin Page
  * Operate mode (Impeccable) - dense, functional, keyboard-first
@@ -10,30 +12,35 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Search, UserPlus, Shield, FileText } from 'lucide-react';
-import { getInitials } from '@/lib/utils';
-
-const PATIENTS: Array<{ id: string; name: string; email: string; phone: string; dob: string; medicalHistory: string[]; insurance: string; status: 'active' | 'inactive'; avatar?: string }> = [
-  { id: 'patient-001', name: 'John Doe', email: 'john@example.com', phone: '+1 (555) 123-4567', dob: '1985-06-15', medicalHistory: ['Hypertension', 'High Cholesterol'], insurance: 'Blue Cross', status: 'active' as const },
-  { id: 'patient-002', name: 'Jane Smith', email: 'jane@example.com', phone: '+1 (555) 987-6543', dob: '1990-03-22', medicalHistory: ['Migraine', 'Nutritional deficiency'], insurance: 'Aetna', status: 'active' as const },
-  { id: 'patient-003', name: 'Bob Wilson', email: 'bob@example.com', phone: '+1 (555) 456-7890', dob: '1978-11-10', medicalHistory: ['Diabetes', 'Arthritis'], insurance: 'United', status: 'active' as const },
-  { id: 'patient-004', name: 'Alice Brown', email: 'alice@example.com', phone: '+1 (555) 234-5678', dob: '1992-07-25', medicalHistory: ['Asthma'], insurance: 'Cigna', status: 'inactive' as const },
-];
+import { calculateAge, getInitials } from '@/lib/utils';
+import { useState } from 'react';
+import { ADMIN_PATIENTS as PATIENTS } from '@/lib/admin-data';
 
 export default function PatientsAdminPage() {
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState('all');
+  const [insurance, setInsurance] = useState('all');
+  const q = query.trim().toLowerCase();
+  const visible = PATIENTS.filter(
+    (p) =>
+      (!q || p.name.toLowerCase().includes(q) || p.email.toLowerCase().includes(q) || p.phone.replace(/\D/g, '').includes(q.replace(/\D/g, '') || '§')) &&
+      (status === 'all' || p.status === status) &&
+      (insurance === 'all' || p.insurance === insurance)
+  );
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-neutral-900">Patients</h1>
           <p className="text-neutral-600">Manage patient records and medical history</p>
         </div>
-        <Link href="/admin/patients/new">
-          <Button>
+        <Button asChild>
+          <Link href="/admin/patients/new">
             <UserPlus className="h-4 w-4 mr-2" />
             Add Patient
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
 
       {/* Stats Summary */}
@@ -47,7 +54,7 @@ export default function PatientsAdminPage() {
         <Card>
           <CardContent className="p-4 text-center">
             <div className="text-2xl font-bold text-primary-600">
-              {PATIENTS.filter(p => new Date(p.dob) > new Date(Date.now() - 18 * 365 * 24 * 60 * 60 * 1000)).length}
+              {PATIENTS.filter((p) => calculateAge(p.dob) < 18).length}
             </div>
             <p className="text-sm text-neutral-500">Under 18</p>
           </CardContent>
@@ -65,22 +72,21 @@ export default function PatientsAdminPage() {
       {/* Filters */}
       <Card>
         <CardContent className="p-4">
-          <div className="flex items-center gap-4">
-            <div className="relative flex-1">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="relative flex-1 min-w-0">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-500" />
-              <Input placeholder="Search patients by name, email, or phone..." className="pl-10" />
+              <Input aria-label="Search patients" placeholder="Search patients by name, email, or phone..." className="pl-10" value={query} onChange={(e) => setQuery(e.target.value)} />
             </div>
-            <select className="border border-neutral-300 rounded-md px-3 py-2 text-sm">
-              <option>All Status</option>
-              <option>Active</option>
-              <option>Inactive</option>
+            <select aria-label="Filter by status" className="h-10 border border-neutral-300 rounded-md bg-white px-3 text-sm" value={status} onChange={(e) => setStatus(e.target.value)}>
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
             </select>
-            <select className="border border-neutral-300 rounded-md px-3 py-2 text-sm">
-              <option>All Insurances</option>
-              <option>Blue Cross</option>
-              <option>Aetna</option>
-              <option>United</option>
-              <option>Cigna</option>
+            <select aria-label="Filter by insurance" className="h-10 border border-neutral-300 rounded-md bg-white px-3 text-sm" value={insurance} onChange={(e) => setInsurance(e.target.value)}>
+              <option value="all">All Insurances</option>
+              {Array.from(new Set(PATIENTS.map((p) => p.insurance))).map((ins) => (
+                <option key={ins} value={ins}>{ins}</option>
+              ))}
             </select>
           </div>
         </CardContent>
@@ -88,11 +94,12 @@ export default function PatientsAdminPage() {
 
       {/* Patients List */}
       <div className="space-y-4">
-        {PATIENTS.map((patient) => (
+        {visible.length === 0 && <p className="text-neutral-500">No patients match these filters.</p>}
+        {visible.map((patient) => (
           <Card key={patient.id}>
             <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-4 min-w-0">
                   <div className="relative h-12 w-12 rounded-full overflow-hidden border-2 border-neutral-200">
                     {patient.avatar ? (
                       <Image src={patient.avatar} alt={patient.name} width={48} height={48} className="object-cover" />
@@ -104,9 +111,9 @@ export default function PatientsAdminPage() {
                   </div>
                   <div className="flex-1">
                     <div className="font-medium text-neutral-900">{patient.name}</div>
-                    <div className="text-sm text-neutral-500">{patient.phone} • {patient.email}</div>
+                    <div className="text-sm text-neutral-500 break-all">{patient.phone} • {patient.email}</div>
                     <div className="text-xs text-neutral-400">
-                      DOB: {new Date(patient.dob).toLocaleDateString()} •
+                      DOB: {patient.dob} •
                       Insurance: {patient.insurance}
                     </div>
                     {patient.medicalHistory.length > 0 && (
@@ -127,18 +134,18 @@ export default function PatientsAdminPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Badge variant={patient.status === 'active' ? 'success' : 'warning'}>
-                    {patient.status}
+                    {patient.status === 'active' ? 'Active' : 'Inactive'}
                   </Badge>
-                  <Link href={`/admin/patients/${patient.id}`}>
-                    <Button variant="ghost" size="sm">
+                  <Button asChild variant="ghost" size="sm">
+                    <Link href={`/admin/patients/${patient.id}`} aria-label={`View ${patient.name}'s record`}>
                       <FileText className="h-4 w-4" />
-                    </Button>
-                  </Link>
-                  <Link href={`/admin/patients/${patient.id}/medical-history`}>
-                    <Button variant="ghost" size="sm">
+                    </Link>
+                  </Button>
+                  <Button asChild variant="ghost" size="sm">
+                    <Link href={`/admin/patients/${patient.id}/medical-history`} aria-label={`${patient.name}'s medical history`}>
                       <Shield className="h-4 w-4" />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </div>
             </CardContent>

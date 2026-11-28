@@ -59,6 +59,8 @@ export interface CardHeaderProps {
 export interface CardTitleProps {
   className?: string;
   children?: React.ReactNode;
+  /** Heading level to render (defaults to h3). */
+  as?: 'h1' | 'h2' | 'h3' | 'h4';
 }
 
 export interface CardDescriptionProps {
@@ -98,14 +100,14 @@ const CardHeader = React.forwardRef<HTMLDivElement, CardHeaderProps>(({ classNam
 ));
 CardHeader.displayName = 'CardHeader';
 
-const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(({ className, children, ...props }, ref) => (
-  <h3
+const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(({ className, children, as: Tag = 'h3', ...props }, ref) => (
+  <Tag
     ref={ref}
     className={cn(cardTitleVariants(), className)}
     {...props}
   >
     {children}
-  </h3>
+  </Tag>
 ));
 CardTitle.displayName = 'CardTitle';
 

@@ -15,38 +15,26 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'http://localhost:3000';
+
 export const metadata: Metadata = {
-  title: 'Hospital Management System',
-  description: 'Patient portal and admin dashboard for appointment booking and hospital management',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'MediSys — Hospital Appointment Booking',
+    template: '%s | MediSys',
+  },
+  description: 'Find a specialist, pick a free time slot and manage your hospital appointments online.',
   keywords: ['hospital', 'appointment', 'booking', 'healthcare', 'patient portal'],
-  authors: [{ name: 'Hospital Management System' }],
-  creator: 'Hospital Management System',
-  publisher: 'Hospital Management System',
   robots: 'index, follow',
+  icons: { icon: '/logo.svg' },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: 'https://hospital-management.example.com',
-    siteName: 'Hospital Management System',
-    title: 'Hospital Management System',
-    description: 'Patient portal and admin dashboard for appointment booking and hospital management',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Hospital Management System',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Hospital Management System',
-    description: 'Patient portal and admin dashboard for appointment booking and hospital management',
-    images: ['/og-image.png'],
-  },
-  verification: {
-    google: 'google-site-verification-code',
+    locale: 'en_IN',
+    siteName: 'MediSys',
+    title: 'MediSys — Hospital Appointment Booking',
+    description: 'Find a specialist, pick a free time slot and manage your hospital appointments online.',
   },
 };
 

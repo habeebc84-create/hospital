@@ -5,7 +5,7 @@
  */
 
 import Link from 'next/link';
-import Image from 'next/image';
+import { SiteHeader } from '@/components/site/site-header';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -16,41 +16,8 @@ import { Search } from 'lucide-react';
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-neutral-50">
-      {/* Header */}
-      <header className="border-b border-neutral-200 bg-white">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <div className="flex items-center space-x-2">
-            <Image
-              src="/logo.svg"
-              alt="Hospital Management System"
-              width={32}
-              height={32}
-              priority
-            />
-            <span className="font-semibold text-lg text-neutral-900">
-              MediSys
-            </span>
-          </div>
-          <nav className="hidden md:flex items-center space-x-6">
-            <Link href="/doctors" className="text-sm font-medium text-neutral-600 hover:text-primary-600">
-              Doctors
-            </Link>
-            <Link href="/about" className="text-sm font-medium text-neutral-600 hover:text-primary-600">
-              About
-            </Link>
-            <Link href="/contact" className="text-sm font-medium text-neutral-600 hover:text-primary-600">
-              Contact
-            </Link>
-          </nav>
-          <Link href="/login">
-            <Button variant="outline" size="sm">
-              Patient Login
-            </Button>
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
-      {/* Hero Section */}
       <section className="bg-gradient-to-r from-primary-600 to-teal-600 text-white py-20 lg:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-3xl">
@@ -61,16 +28,16 @@ export default function HomePage() {
               Book appointments, view your medical history, and manage your healthcare online with ease.
             </p>
             <div className="mt-10 flex flex-col sm:flex-row items-center gap-4">
-              <Link href="/book">
-                <Button size="lg" className="w-full sm:w-auto bg-white text-primary-600 hover:bg-neutral-100">
+              <Button asChild size="lg" className="w-full sm:w-auto bg-white text-primary-600 hover:bg-neutral-100">
+                <Link href="/book">
                   Book an Appointment
-                </Button>
-              </Link>
-              <Link href="/doctors">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white text-white hover:bg-white/10">
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto border-white text-white hover:bg-white/10">
+                <Link href="/doctors">
                   Find a Doctor
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
@@ -116,11 +83,11 @@ export default function HomePage() {
               <CardContent>
                 <div className="flex items-center justify-between">
                   <Badge variant="outline">4.8 Rating</Badge>
-                  <Link href="/doctors/dr-smith">
-                    <Button variant="link" size="sm" className="p-0">
+                  <Button asChild variant="link" size="sm" className="p-0">
+                    <Link href="/doctors/dr-smith">
                       View Profile →
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -133,11 +100,11 @@ export default function HomePage() {
               <CardContent>
                 <div className="flex items-center justify-between">
                   <Badge variant="outline">4.9 Rating</Badge>
-                  <Link href="/doctors/dr-johnson">
-                    <Button variant="link" size="sm" className="p-0">
+                  <Button asChild variant="link" size="sm" className="p-0">
+                    <Link href="/doctors/dr-johnson">
                       View Profile →
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -150,22 +117,22 @@ export default function HomePage() {
               <CardContent>
                 <div className="flex items-center justify-between">
                   <Badge variant="outline">4.7 Rating</Badge>
-                  <Link href="/doctors/dr-patel">
-                    <Button variant="link" size="sm" className="p-0">
+                  <Button asChild variant="link" size="sm" className="p-0">
+                    <Link href="/doctors/dr-patel">
                       View Profile →
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
           </div>
 
           <div className="mt-12 text-center">
-            <Link href="/doctors">
-              <Button variant="outline" size="lg">
+            <Button asChild variant="outline" size="lg">
+              <Link href="/doctors">
                 View All Doctors
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -183,21 +150,15 @@ export default function HomePage() {
 
             <Card>
               <CardContent className="pt-6">
-                <div className="grid gap-4 md:grid-cols-2">
+                <form action="/doctors" method="get" className="grid gap-4 md:grid-cols-[1fr_auto]">
                   <div>
-                    <Input placeholder="Search doctors by name or specialty..." />
+                    <label htmlFor="home-search" className="sr-only">Search doctors by name or specialty</label>
+                    <Input id="home-search" name="q" placeholder="Search doctors by name or specialty..." />
                   </div>
-                  <div>
-                    <Input type="date" />
-                  </div>
-                </div>
-                <div className="mt-6">
-                  <Link href="/book">
-                    <Button className="w-full">
-                      Find Available Appointments
-                    </Button>
-                  </Link>
-                </div>
+                  <Button type="submit" className="w-full md:w-auto">
+                    Find Available Appointments
+                  </Button>
+                </form>
               </CardContent>
             </Card>
           </div>
@@ -213,11 +174,11 @@ export default function HomePage() {
           <p className="mb-8 max-w-2xl mx-auto">
             Book your appointment online 24/7. No waiting, no phone calls.
           </p>
-          <Link href="/book">
-            <Button size="lg" className="bg-white text-primary-600 hover:bg-neutral-100">
+          <Button asChild size="lg" className="bg-white text-primary-600 hover:bg-neutral-100">
+            <Link href="/book">
               Book Now
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </section>
 

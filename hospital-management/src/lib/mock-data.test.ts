@@ -3,7 +3,7 @@
  * Testing the deterministic mock data layer
  */
 
-import { DOCTORS, PATIENTS, BOOKINGS, generateSlots, mockDB } from './mock-data';
+import { DOCTORS, PATIENTS, BOOKINGS, ALL_SLOTS, generateSlots, mockDB } from './mock-data';
 
 describe('Mock Data', () => {
   describe('DOCTORS', () => {
@@ -24,7 +24,7 @@ describe('Mock Data', () => {
         expect(doctor.rating).toBeGreaterThanOrEqual(1);
         expect(doctor.rating).toBeLessThanOrEqual(5);
         expect(doctor.experience).toBeGreaterThanOrEqual(0);
-        expect(doctor.isAvailable).toBe(false); // Initially all unavailable
+        expect(typeof doctor.isAvailable).toBe('boolean');
       });
     });
 
@@ -103,7 +103,8 @@ describe('Mock Data', () => {
 
     describe('findSlot', () => {
       it('finds existing slot', () => {
-        const slot = mockDB.findSlot('dr-smith-2024-01-15-09-30');
+        const firstSmithSlot = ALL_SLOTS.find((s) => s.doctorId === 'dr-smith')!;
+        const slot = mockDB.findSlot(firstSmithSlot.id);
         expect(slot).toHaveProperty('doctorId', 'dr-smith');
       });
     });

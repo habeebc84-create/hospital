@@ -110,7 +110,7 @@ describe('truncate', () => {
   it('truncates long strings', () => {
     const long = 'a'.repeat(100);
     const result = truncate(long, 10);
-    expect(result.length).toBe(11); // 10 + ellipsis
+    expect(result.length).toBe(10); // 9 chars + ellipsis, never longer than maxLength
     expect(result).toContain('…');
   });
 

@@ -1,3 +1,5 @@
+'use client';
+
 /**
  * Hospital Management System - Doctors Directory Page
  * Patient Portal / Persuade mode (Impeccable)
@@ -11,7 +13,10 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Search } from 'lucide-react';
-import { getInitials } from '@/lib/utils';
+import { getInitials, toTitleCase } from '@/lib/utils';
+import { useEffect, useState } from 'react';
+import { DOCTORS } from '@/lib/mock-data';
+import { SiteHeader, SiteFooter } from '@/components/site/site-header';
 
 const SPECIALTIES = [
   { id: 'cardiology', name: 'Cardiology' },
@@ -22,67 +27,24 @@ const SPECIALTIES = [
   { id: 'gastroenterology', name: 'Gastroenterology' },
 ];
 
-const DOCTORS = [
-  {
-    id: 'dr-smith',
-    name: 'Dr. Sarah Smith',
-    specialty: 'cardiology',
-    department: 'Cardiology',
-    avatar: '/doctors/dr-smith.jpg',
-    rating: 4.8,
-    experience: 12,
-    bio: 'Board-certified cardiologist specializing in preventive cardiology and interventional procedures.',
-    isAvailable: true,
-  },
-  {
-    id: 'dr-johnson',
-    name: 'Dr. Michael Johnson',
-    specialty: 'dermatology',
-    department: 'Dermatology',
-    avatar: '/doctors/dr-johnson.jpg',
-    rating: 4.9,
-    experience: 15,
-    bio: 'Dermatology specialist with expertise in both cosmetic and medical dermatology.',
-    isAvailable: true,
-  },
-  {
-    id: 'dr-patel',
-    name: 'Dr. Anil Patel',
-    specialty: 'orthopedics',
-    department: 'Orthopedics',
-    avatar: '/doctors/dr-patel.jpg',
-    rating: 4.7,
-    experience: 18,
-    bio: 'Orthopedic surgeon focusing on joint replacement and sports medicine.',
-    isAvailable: true,
-  },
-];
-
 export default function DoctorsPage() {
+  const [query, setQuery] = useState('');
+  const [specialty, setSpecialty] = useState('');
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get('q');
+    if (q) setQuery(q);
+  }, []);
+  const q = query.trim().toLowerCase();
+  const visible = DOCTORS.filter(
+    (d) =>
+      (!q || d.name.toLowerCase().includes(q) || d.department.toLowerCase().includes(q) || d.specialty.includes(q)) &&
+      (!specialty || d.specialty === specialty)
+  );
+
   return (
     <div className="min-h-screen bg-neutral-50">
-      {/* Header */}
-      <header className="border-b border-neutral-200 bg-white">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <Link href="/" className="flex items-center space-x-2">
-            <Image
-              src="/logo.svg"
-              alt="Hospital Management System"
-              width={32}
-              height={32}
-              priority
-            />
-            <span className="font-semibold text-lg text-neutral-900">MediSys</span>
-          </Link>
-          <nav>
-            <Link href="/login">
-              <Button variant="outline" size="sm">
-                Patient Login
-              </Button>
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8 md:px-6">
@@ -101,10 +63,14 @@ export default function DoctorsPage() {
               <Input
                 type="search"
                 placeholder="Search doctors by name..."
+                aria-label="Search doctors by name"
                 className="pl-10"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
               />
             </div>
-            <Select placeholder="Filter by specialty">
+            <Select placeholder="Filter by specialty" value={specialty} onValueChange={setSpecialty}>
+              <SelectItem value="">All specialties</SelectItem>
               {SPECIALTIES.map((s) => (
                 <SelectItem key={s.id} value={s.id}>
                   {s.name}
@@ -116,7 +82,10 @@ export default function DoctorsPage() {
 
         {/* Doctors Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {DOCTORS.map((doctor) => (
+          {visible.length === 0 && (
+            <p className="text-neutral-500 col-span-full">No doctors match your search.</p>
+          )}
+          {visible.map((doctor) => (
             <Card key={doctor.id} className="hover:shadow-md transition-shadow">
               <CardHeader>
                 <div className="flex items-start gap-4">
@@ -139,7 +108,7 @@ export default function DoctorsPage() {
                     <CardTitle className="text-base">{doctor.name}</CardTitle>
                     <div className="flex items-center gap-2 mt-1">
                       <Badge variant="outline" size="sm">
-                        {doctor.specialty}
+                        {toTitleCase(doctor.specialty)}
                       </Badge>
                       <Badge variant="success" size="sm">
                         ★ {doctor.rating}
@@ -157,11 +126,11 @@ export default function DoctorsPage() {
                   <span className="text-xs text-neutral-500">
                     {doctor.isAvailable ? 'Available for appointments' : 'Currently unavailable'}
                   </span>
-                  <Link href={`/doctors/${doctor.id}`}>
-                    <Button size="sm" variant="outline">
+                  <Button asChild size="sm" variant="outline">
+                    <Link href={`/doctors/${doctor.id}`}>
                       View Profile →
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </div>
               </CardContent>
             </Card>
@@ -169,14 +138,7 @@ export default function DoctorsPage() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-neutral-900 text-neutral-300 py-8 mt-16">
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-sm">
-            &copy; {new Date().getFullYear()} MediSys. All rights reserved.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

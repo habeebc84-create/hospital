@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 /**
  * Hospital Management System - Input Component Tests (TDD)
  * Following mattpocock-skills: strict types, proper error handling
@@ -27,7 +28,7 @@ describe('Input', () => {
     render(<Input error placeholder="Invalid" />);
     const input = screen.getByRole('textbox');
     expect(input).toHaveClass('border-error-500');
-    expect(input).toHaveClass('focus:ring-error-500');
+    expect(input).toHaveClass('focus-visible:ring-error-500');
   });
 
   it('displays error message', () => {
@@ -63,7 +64,7 @@ describe('Input', () => {
   });
 
   it('forwards ref correctly', () => {
-    const ref = jest.fn();
+    const ref = vi.fn();
     render(<Input ref={ref} placeholder="Ref test" />);
     expect(ref).toHaveBeenCalled();
   });

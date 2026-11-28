@@ -34,7 +34,7 @@ export default function AdminAnalyticsPage() {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold text-neutral-900">Analytics</h1>
-        <p className="text-neutral-600">Booking trends and performance metrics</p>
+        <p className="text-neutral-600">Booking trends and performance metrics (sample numbers until a database is connected)</p>
       </div>
 
       {/* Stats Summary */}

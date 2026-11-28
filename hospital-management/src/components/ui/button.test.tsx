@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 /**
  * Hospital Management System - Button Component Tests (TDD)
  * Following mattpocock-skills: strict types, proper error handling
@@ -65,7 +66,7 @@ describe('Button', () => {
   });
 
   it('handles click events', () => {
-    const onClick = jest.fn();
+    const onClick = vi.fn();
     render(<Button onClick={onClick}>Click</Button>);
     fireEvent.click(screen.getByRole('button'));
     expect(onClick).toHaveBeenCalledTimes(1);
@@ -86,7 +87,7 @@ describe('Button', () => {
   });
 
   it('forwards ref correctly', () => {
-    const ref = jest.fn();
+    const ref = vi.fn();
     render(<Button ref={ref}>Content</Button>);
     expect(ref).toHaveBeenCalled();
   });
