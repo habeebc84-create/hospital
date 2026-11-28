@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectItem } from '@/components/ui/select';
 import { Search } from 'lucide-react';
@@ -103,7 +104,13 @@ export default function DoctorsPage() {
                 className="pl-10"
               />
             </div>
-            <Select placeholder="Filter by specialty" />
+            <Select placeholder="Filter by specialty">
+              {SPECIALTIES.map((s) => (
+                <SelectItem key={s.id} value={s.id}>
+                  {s.name}
+                </SelectItem>
+              ))}
+            </Select>
           </div>
         </div>
 

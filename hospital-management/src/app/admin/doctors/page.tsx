@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Search, UserPlus, Edit, Shield } from 'lucide-react';
 import { getInitials } from '@/lib/utils';
 
-const DOCTORS = [
+const DOCTORS: Array<{ id: string; name: string; specialty: string; email: string; phone: string; isAvailable: boolean; avatar?: string }> = [
   { id: 'dr-smith', name: 'Dr. Sarah Smith', specialty: 'cardiology', email: 'sarah@hospital.com', phone: '+1 (555) 111-1111', isAvailable: true },
   { id: 'dr-johnson', name: 'Dr. Michael Johnson', specialty: 'dermatology', email: 'm.johnson@hospital.com', phone: '+1 (555) 222-2222', isAvailable: true },
   { id: 'dr-patel', name: 'Dr. Anil Patel', specialty: 'orthopedics', email: 'a.patel@hospital.com', phone: '+1 (555) 333-3333', isAvailable: false },

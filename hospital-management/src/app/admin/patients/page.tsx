@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Search, UserPlus, Shield, FileText } from 'lucide-react';
 import { getInitials } from '@/lib/utils';
 
-const PATIENTS = [
+const PATIENTS: Array<{ id: string; name: string; email: string; phone: string; dob: string; medicalHistory: string[]; insurance: string; status: 'active' | 'inactive'; avatar?: string }> = [
   { id: 'patient-001', name: 'John Doe', email: 'john@example.com', phone: '+1 (555) 123-4567', dob: '1985-06-15', medicalHistory: ['Hypertension', 'High Cholesterol'], insurance: 'Blue Cross', status: 'active' as const },
   { id: 'patient-002', name: 'Jane Smith', email: 'jane@example.com', phone: '+1 (555) 987-6543', dob: '1990-03-22', medicalHistory: ['Migraine', 'Nutritional deficiency'], insurance: 'Aetna', status: 'active' as const },
   { id: 'patient-003', name: 'Bob Wilson', email: 'bob@example.com', phone: '+1 (555) 456-7890', dob: '1978-11-10', medicalHistory: ['Diabetes', 'Arthritis'], insurance: 'United', status: 'active' as const },

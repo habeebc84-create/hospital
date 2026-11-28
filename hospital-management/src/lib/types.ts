@@ -71,7 +71,7 @@ export interface Department {
   id: string;
   name: string;
   description: string;
-  doctors: Doctor[];
+  doctors?: Doctor[];
 }
 
 export interface Appointment {

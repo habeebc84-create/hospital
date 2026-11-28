@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calendar, CheckCircle, Clock, XCircle, TrendingUp, UserPlus } from 'lucide-react';
+import { Calendar, CheckCircle, Clock, XCircle, TrendingUp, UserPlus, FileText } from 'lucide-react';
 
 export default function AdminDashboardPage() {
   const stats = [

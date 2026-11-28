@@ -71,7 +71,7 @@ export default function SchedulePage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {scheduleData.weeks[0].slots.map((slot, i) => (
+                      {SCHEDULE_DATA.weeks[0].slots.map((slot, i) => (
                         <tr key={i} className="border-b border-neutral-100 last:border-0">
                           <td className="px-4 py-2">{slot.day}</td>
                           <td className="px-4 py-2">{slot.time}</td>

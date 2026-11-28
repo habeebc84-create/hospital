@@ -15,7 +15,7 @@ interface CalendarProps {
   selectedDate?: Date;
   onDateSelect?: (date: Date) => void;
   disabledDates?: Set<string>;
-  availableSlots?: number;
+  availableSlots?: Record<string, number>;
   className?: string;
 }
 

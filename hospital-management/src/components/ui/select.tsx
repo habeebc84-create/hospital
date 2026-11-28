@@ -29,6 +29,7 @@ export interface FormGroupProps {
   description?: string;
   error?: boolean;
   errorMessage?: string;
+  className?: string;
   children: React.ReactNode;
 }
 

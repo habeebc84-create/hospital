@@ -1,3 +1,5 @@
+'use client';
+
 /**
  * Hospital Management System - Booking Page
  * Patient Portal / Operate mode (Impeccable)
@@ -10,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Calendar } from '@/components/ui/calendar';
-import { getInitials } from '@/lib/utils';
+import { cn, getInitials } from '@/lib/utils';
 import { Search } from 'lucide-react';
 import { useState } from 'react';
 

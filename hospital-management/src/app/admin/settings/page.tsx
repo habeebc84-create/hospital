@@ -3,6 +3,7 @@
  * Operate mode (Impeccable) - dense, functional, keyboard-first
  */
 
+import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';

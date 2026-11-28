@@ -27,28 +27,23 @@ const cardVariants = cva(
 );
 
 const cardHeaderVariants = cva(
-  'flex flex-col space-y-1.5 p-6',
-  {}
+  'flex flex-col space-y-1.5 p-6'
 );
 
 const cardTitleVariants = cva(
-  'text-lg font-semibold leading-none tracking-tight',
-  {}
+  'text-lg font-semibold leading-none tracking-tight'
 );
 
 const cardDescriptionVariants = cva(
-  'text-sm text-muted-foreground',
-  {}
+  'text-sm text-muted-foreground'
 );
 
 const cardContentVariants = cva(
-  'p-6 pt-0',
-  {}
+  'p-6 pt-0'
 );
 
 const cardFooterVariants = cva(
-  'flex items-center justify-end p-6 pt-0',
-  {}
+  'flex items-center justify-end p-6 pt-0'
 );
 
 export interface CardProps extends VariantProps<typeof cardVariants> {
